@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pesan — RekaraThrift</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <header class="header">
+    <div class="container header__isi">
+      <img src="assets/logo-rekara.png" alt="Logo RekaraThrift">
+      <a class="logo" href="index.html">RekaraThrift</a>
+      <form class="cari" action="jelajah.html" method="get">
+        <input type="search" name="q" placeholder="Cari di RekaraThrift">
+        <button class="btn btn--primary" type="submit">Cari</button>
+      </form>
+      <nav class="header__nav">
+        <a class="ikon-btn" href="pesan.html" aria-label="Pesan" title="Pesan"><i class="bi bi-chat-dots" aria-hidden="true"></i> <span class="ikon-btn__badge">3</span></a>
+        <a class="ikon-btn" href="keranjang.html" aria-label="Keranjang" title="Keranjang"><i class="bi bi-cart3" aria-hidden="true"></i>  <span class="ikon-btn__badge">3</span></a>
+        <a class="btn btn--aksen" href="jual-barang.html"><i class="bi bi-plus-circle" aria-hidden="true"></i> Jual Barang</a>
+        <a class="btn btn--secondary" href="profil.html"><i class="bi bi-person-circle" aria-hidden="true"></i> Profil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten" class="container">
+    <nav class="breadcrumb">
+      <ol><li><a href="index.html">Beranda</a></li><li>Pesan</li></ol>
+    </nav>
+
+    <div class="kartu pesan">
+      <section class="pesan__daftar">
+        <h1 class="pesan__judul">Pesan</h1>
+        <ul class="percakapan">
+          <li>
+            <a class="percakapan__item {{ACTIVE_RINA}}" href="/pesan.html?kontak=rina">
+              <span class="avatar avatar--40">RP</span>
+              <span class="percakapan__teks">
+                <span class="percakapan__nama">Rina Putri</span>
+                <span class="percakapan__cuplikan">Halo, kita bisa sepakati lokasi dan waktunya lewat chat.</span>
+              </span>
+              <span class="body-kecil teks-redup">14.05</span>
+            </a>
+          </li>
+          <li>
+            <a class="percakapan__item {{ACTIVE_DIMAS}}" href="/pesan.html?kontak=dimas">
+              <span class="avatar avatar--40">DH</span>
+              <span class="percakapan__teks">
+                <span class="percakapan__nama">Dimas Hasibuan</span>
+                <span class="percakapan__cuplikan">Boleh, nanti aku kabari lagi ya.</span>
+              </span>
+              <span class="ikon-btn__badge">2</span>
+            </a>
+          </li>
+          <li>
+            <a class="percakapan__item {{ACTIVE_AULIA}}" href="/pesan.html?kontak=aulia">
+              <span class="avatar avatar--40">AN</span>
+              <span class="percakapan__teks">
+                <span class="percakapan__nama">Aulia Nasution</span>
+                <span class="percakapan__cuplikan">Terima kasih, barangnya sudah sampai.</span>
+              </span>
+              <span class="body-kecil teks-redup">Kemarin</span>
+            </a>
+          </li>
+          <li>
+            <a class="percakapan__item {{ACTIVE_BIMA}}" href="/pesan.html?kontak=bima">
+              <span class="avatar avatar--40">BS</span>
+              <span class="percakapan__teks">
+                <span class="percakapan__nama">Bima Siregar</span>
+                <span class="percakapan__cuplikan">Bisa kurang harganya, Kak?</span>
+              </span>
+              <span class="ikon-btn__badge">1</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="pesan__isi">
+        <div class="pesan__barang">
+          <a class="pesan__barang-link" href="/detail-barang.html?kontak={{CONTACT_ID}}" aria-label="Lihat detail {{PRODUCT_NAME}}">
+            <img class="pesan__barang-foto" src="/{{PRODUCT_IMAGE}}" alt="{{PRODUCT_NAME}}">
+            <span class="pesan__barang-info">
+              <span class="body-kecil teks-redup">Percakapan dengan {{CONTACT_NAME}}</span>
+              <strong>{{PRODUCT_NAME}}</strong>
+              <span class="produk__harga">{{PRODUCT_PRICE}} · <span class="chip-kondisi">Tersedia</span></span>
+            </span>
+          </a>
+          <div class="pesan__aksi">
+            <a class="btn btn--secondary" href="{{VERIFIKASI_HREF}}">Konfirmasi Serah Terima</a>
+            <form class="pesan__form" action="/pesan.html" method="post">
+              <input type="hidden" name="kontak" value="{{CONTACT_ID}}">
+              <details class="pesan__lokasi">
+                <summary class="btn btn--secondary pesan__lokasi-toggle">Tentukan Lokasi COD</summary>
+                <section class="pesan__cod" aria-labelledby="judul-lokasi-cod">
+                  <h2 id="judul-lokasi-cod">Tentukan Lokasi COD</h2>
+                  <p class="teks-redup">Pilih area, tanggal, dan waktu pertemuan yang diusulkan.</p>
+
+                  <fieldset class="pesan__kategori">
+                    <legend>Kategori lokasi</legend>
+                    <label><input type="radio" name="kategori_lokasi" value="fakultas" checked> Fakultas / Gedung</label>
+                    <label><input type="radio" name="kategori_lokasi" value="area-umum"> Area umum kampus</label>
+                    <label><input type="radio" name="kategori_lokasi" value="kantin"> Kantin / Tempat makan</label>
+                    <label><input type="radio" name="kategori_lokasi" value="lainnya"> Lokasi lainnya</label>
+                  </fieldset>
+
+                  <div class="field pesan__lokasi-spesifik">
+                    <label for="nama-lokasi">Nama lokasi dan titik spesifik</label>
+                    <textarea id="nama-lokasi" name="lokasi_cod" placeholder="Contoh: Fasilkom-TI, lobi utama Gedung C dekat pintu masuk..."></textarea>
+                  </div>
+
+                  <div class="pesan__jadwal">
+                    <div class="field">
+                      <label for="tanggal-cod">Tanggal pertemuan</label>
+                      <input id="tanggal-cod" name="tanggal_cod" type="date">
+                    </div>
+                    <div class="field">
+                      <label for="waktu-cod">Waktu pertemuan</label>
+                      <input id="waktu-cod" name="waktu_cod" type="time" value="10:00">
+                    </div>
+                  </div>
+
+                  <div class="pesan__preview">
+                    <span class="pesan__preview-label">Preview usulan lokasi</span>
+                    <strong>Fakultas / Gedung</strong>
+                    <span>Belum ada titik spesifik</span>
+                    <small>Tanggal belum ditentukan</small>
+                    <small>Pukul 10.00 WIB</small>
+                  </div>
+                  <button class="btn btn--primary pesan__ajukan" type="submit" name="aksi" value="ajukan-cod">Ajukan Lokasi COD</button>
+                </section>
+              </details>
+            </form>
+          </div>
+        </div>
+
+        <div class="pesan__chat">
+          <div class="gelembung gelembung--saya">
+            <p>{{CHAT_BUYER}}</p>
+            <small>13.52</small>
+          </div>
+          <div class="gelembung gelembung--lawan">
+            <p>{{CHAT_SELLER}}</p>
+            <small class="teks-redup">13.55</small>
+          </div>
+          <div class="gelembung gelembung--saya">
+            <p>{{CHAT_BUYER_FINAL}}</p>
+            <small>14.02</small>
+          </div>
+          <div class="gelembung gelembung--lawan">
+            <p>{{CHAT_SELLER_FINAL}}</p>
+            <small class="teks-redup">14.05</small>
+          </div>
+          <!-- PESAN_BARU -->
+          <!-- RINGKASAN_COD -->
+        </div>
+
+        <form class="pesan__form-pesan" action="/pesan.html" method="post" enctype="multipart/form-data">
+          <input type="hidden" name="kontak" value="{{CONTACT_ID}}">
+          {{COD_STATE_FIELDS}}
+          <div class="pesan__kirim">
+            <div class="field">
+              <label for="teks-pesan">Tulis pesan</label>
+              <textarea id="teks-pesan" name="pesan" maxlength="500" placeholder="Tulis pesan untuk {{CONTACT_NAME}}..." style="min-height:60px;"></textarea>
+            </div>
+            <input class="pesan__unggah" id="foto-pesan" name="foto" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+            <label class="btn btn--secondary pesan__lampirkan" for="foto-pesan" aria-label="Pilih foto untuk dikirim"><i class="bi bi-paperclip" aria-hidden="true"></i> Foto</label>
+            <button class="btn btn--primary" type="submit" name="aksi" value="kirim-pesan">Kirim</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__kolom">
+        <div>
+          <h2>Tentang</h2>
+          <ul><li><a href="tentang-kami.html">Tentang Kami</a></li><li><a href="kontak.html">Kontak</a></li></ul>
+        </div>
+        <div>
+          <h2>Bantuan</h2>
+          <ul><li><a href="bantuan.html">Bantuan</a></li><li><a href="bantuan.html#cara-beli">Cara COD Aman</a></li></ul>
+        </div>
+        <div>
+          <h2>Aturan</h2>
+          <ul><li><a href="privasi.html">Privasi &amp; Ketentuan</a></li></ul>
+        </div>
+      </div>
+      <div class="footer__bawah">
+        <a href="index.html" class="footer__branding">
+        <img src="assets/logo-rekara.png" alt="Logo RekaraThrift">
+        <span>RekaraThrift</span>
+        </a>
+        <small>© 2026 RekaraThrift. Dikelola oleh Kelompok 2.</small>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const chatArea = document.querySelector(".pesan__chat");
+    if (chatArea) chatArea.scrollTop = chatArea.scrollHeight;
+  </script>
+</body>
+</html>

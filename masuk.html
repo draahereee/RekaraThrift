@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk atau Daftar — RekaraThrift</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <header class="header">
+    <div class="container header__isi">
+      <img src="assets/logo-rekara.png" alt="Logo RekaraThrift">
+      <a class="logo" href="index.html">RekaraThrift</a>
+      <form class="cari" action="jelajah.html" method="get">
+        <input type="search" name="q" placeholder="Cari di RekaraThrift">
+        <button class="btn btn--primary" type="submit">Cari</button>
+      </form>
+      <nav class="header__nav">
+        <a class="ikon-btn" href="pesan.html"><i class="bi bi-chat-dots" aria-hidden="true"></i></a>
+        <a class="ikon-btn" href="keranjang.html"><i class="bi bi-cart3" aria-hidden="true"></i></a>
+        <a class="btn btn--aksen" href="jual-barang.html"><i class="bi bi-plus-circle" aria-hidden="true"></i> Jual Barang</a>
+        <a class="btn btn--secondary" href="masuk.html"><i class="bi bi-person" aria-hidden="true"></i> Masuk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten" class="container">
+    <div class="auth">
+      <section class="auth__foto" aria-label="Foto kampus USU">
+        <p class="hero__label"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i> Universitas Sumatera Utara</p>
+        <h1 class="auth__judul">Masuk untuk jual beli barang preloved sesama mahasiswa USU.</h1>
+        <p>Barang kuliah bekas dari sesama mahasiswa USU. Ketemuan di kampus, cek barangnya, bayar di tempat. Tanpa ongkir, tanpa komisi.</p>
+      </section>
+
+      <div style="display:flex;flex-direction:column;gap:24px;">
+        <section class="kartu">
+          <h2 class="h2" style="margin-bottom:16px;">Masuk</h2>
+          <form class="form" action="profil.html" method="get">
+            <div class="field">
+              <label for="m-email">Email USU *</label>
+              <input id="m-email" name="m-email" type="email" placeholder="nama@students.usu.ac.id" required>
+            </div>
+            <div class="field">
+              <label for="m-sandi">Password *</label>
+              <input id="m-sandi" name="m-sandi" type="password" placeholder="Masukkan password" required>
+            </div>
+            <button class="btn btn--primary btn--penuh" type="submit">Masuk</button>
+            <a class="body-kecil" href="bantuan.html#akun-privasi">Lupa password?</a>
+          </form>
+        </section>
+
+        <section class="kartu" id="daftar">
+          <h2 class="h2" style="margin-bottom:16px;">Belum Memiliki Akun? Daftar Sekarang</h2>
+          <form class="form" action="profil.html" method="get">
+            <div class="field">
+              <label for="d-nama">Nama lengkap *</label>
+              <input id="d-nama" name="d-nama" type="text" placeholder="Masukkan nama lengkap" required>
+            </div>
+            <div class="field">
+              <label for="d-email">Email USU *</label>
+              <input id="d-email" name="d-email" type="email" placeholder="nama@students.usu.ac.id" required>
+              <span class="field__bantu">Wajib email mahasiswa USU, @students.usu.ac.id</span>
+            </div>
+            <div class="field">
+              <label for="fakultas">Fakultas *</label>
+              <select id="fakultas" name="fakultas" required>
+                <option value="">Pilih Fakultas</option>
+                <option>Fakultas Teknik</option>
+                <option>Fakultas Kedokteran</option>
+                <option>Fakultas Hukum</option>
+                <option>Fakultas Ekonomi dan Bisnis</option>
+                <option>Fakultas Farmasi</option>
+                <option>Fakultas Vokasi</option>
+                <option>Fakultas Kesehatan Masyarakat</option>
+                <option>FMIPA</option>
+                <option>FASILKOM-TI</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="d-jurusan">Jurusan *</label>
+              <input id="d-jurusan" name="d-nama" type="text" placeholder="Masukkan jurusan Anda!" required>
+            </div>
+            <div class="field">
+              <label for="d-nim">NIM</label>
+              <input id="d-nim" name="d-nim" type="tel" placeholder="08123456789">
+              <span class="field__bantu">Hanya tampil ke pembeli kalau kamu izinkan</span>
+            </div>
+            <div class="field">
+              <label for="d-wa">Nomor WhatsApp</label>
+              <input id="d-wa" name="d-wa" type="tel" placeholder="08123456789">
+              <span class="field__bantu">Hanya tampil ke pembeli kalau kamu izinkan</span>
+            </div>
+            <div class="field">
+              <label for="d-sandi">Password *</label>
+              <input id="d-sandi" name="d-sandi" type="password" minlength="8" placeholder="Buat password (minimal 8 karakter)" required>
+            </div>
+            <label class="pilihan">
+              <input type="checkbox" name="setuju" required>
+              <span>Saya menyetujui <a href="privasi.html">Kebijakan Privasi dan Ketentuan Penggunaan</a> *</span>
+            </label>
+            <button class="btn btn--primary btn--penuh" type="submit">Daftar Sekarang</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__kolom">
+        <div>
+          <h2>Tentang</h2>
+          <ul><li><a href="tentang-kami.html">Tentang Kami</a></li><li><a href="kontak.html">Kontak</a></li></ul>
+        </div>
+        <div>
+          <h2>Bantuan</h2>
+          <ul><li><a href="bantuan.html">Bantuan</a></li><li><a href="bantuan.html#cara-beli">Cara COD Aman</a></li></ul>
+        </div>
+        <div>
+          <h2>Aturan</h2>
+          <ul><li><a href="privasi.html">Privasi &amp; Ketentuan</a></li></ul>
+        </div>
+      </div>
+      <div class="footer__bawah">
+        <a href="index.html" class="footer__branding">
+        <img src="assets/logo-rekara.png" alt="Logo RekaraThrift">
+        <span>RekaraThrift</span>
+        </a>
+        <small>© 2026 RekaraThrift. Dikelola oleh Kelompok 2.</small>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

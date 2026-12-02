@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jual Barang — RekaraThrift</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <header class="header">
+    <div class="container header__isi">
+      <img src="assets/logo-rekara.png" alt="Logo RekaraThrift">
+      <a class="logo" href="index.html">RekaraThrift</a>
+      <form class="cari" action="jelajah.html" method="get">
+        <input type="search" name="q" placeholder="Cari di RekaraThrift">
+        <button class="btn btn--primary" type="submit">Cari</button>
+      </form>
+      <nav class="header__nav">
+        <a class="ikon-btn" href="pesan.html"><i class="bi bi-chat-dots" aria-hidden="true"></i><span class="ikon-btn__badge">3</span></a>
+        <a class="ikon-btn" href="keranjang.html"><i class="bi bi-cart3" aria-hidden="true"></i> <span class="ikon-btn__badge">2</span></a>
+        <a class="btn btn--aksen" href="jual-barang.html"><i class="bi bi-plus-circle" aria-hidden="true"></i> Jual Barang</a>
+        <a class="btn btn--secondary" href="profil.html"><i class="bi bi-person-circle" aria-hidden="true"></i> Profil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten" class="container">
+    <nav class="breadcrumb">
+      <ol><li><a href="index.html">Beranda</a></li><li>Jual Barang</li></ol>
+    </nav>
+
+    <div class="bagian" style="margin-bottom:24px;">
+      <h1 class="h1">Jual Barang</h1>
+      <p class="teks-redup">Lengkapi informasi barang secara jelas dan jujur agar calon pembeli dapat mengetahui kondisi barang sebelum menghubungi kamu.</p>
+    </div>
+
+    <div class="dua-kolom">
+      <form class="form" action="detail-barang.html" method="get">
+        <fieldset class="grup kartu">
+          <legend class="grup__judul">1. Informasi Barang</legend>
+
+          <div class="field">
+            <label for="judul">Nama barang *</label>
+            <input id="judul" name="judul" type="text" minlength="5" maxlength="100" placeholder="Contoh: Buku Kalkulus Edisi 9" required>
+          </div>
+
+          <div class="field">
+            <label for="kategori">Kategori *</label>
+            <select id="kategori" name="kategori" required>
+              <option value="">-- Pilih kategori --</option>
+              <option value="pakaian">Pakaian &amp; Aksesori</option>
+              <option value="buku">Buku &amp; Alat Tulis</option>
+              <option value="kos">Perlengkapan Kos</option>
+              <option value="praktikum">Alat Praktikum</option>
+              <option value="lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Kondisi Barang *</label>
+            <div class="baris-pilihan">
+              <label class="pilihan"><input type="radio" name="kondisi" value="Baru/Segel" required> Baru/Segel</label>
+              <label class="pilihan"><input type="radio" name="kondisi" value="Seperti Baru"> Seperti Baru</label>
+              <label class="pilihan"><input type="radio" name="kondisi" value="Bekas Pemakaian Wajar"> Bekas Pemakaian Wajar</label>
+              <label class="pilihan"><input type="radio" name="kondisi" value="Minus Pemakaian"> Minus Pemakaian</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="deskripsi">Deskripsi *</label>
+            <textarea id="deskripsi" name="deskripsi" maxlength="500" placeholder="Ceritakan edisi, ukuran, atau lama pemakaian barang." required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="minus">Kekurangan barang (wajib) *</label>
+            <textarea id="minus" name="minus" maxlength="500" placeholder="Tulis 'Tidak ada' kalau barang mulus tanpa cacat." required></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="grup kartu">
+          <legend class="grup__judul">2. Foto, Harga &amp; Metode Transaksi</legend>
+
+          <div class="field">
+            <label for="foto">Foto barang (JPG atau PNG, maks. 5 MB)</label>
+            <input id="foto" name="foto" type="file" accept="image/png, image/jpeg" multiple>
+            <span class="field__bantu">Disarankan minimal 2 foto asli tampak depan dan belakang.</span>
+          </div>
+
+          <div class="field">
+            <label for="harga">Harga (Rp) *</label>
+            <div class="kotak-rp">
+              <span>Rp</span>
+              <input id="harga" name="harga" type="number" min="1000" max="50000000" placeholder="45000" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="lokasi-cod">Lokasi Pertemuan COD *</label>
+            <input id="lokasi-cod" name="lokasi_cod" type="text" placeholder="Contoh: Fakultas Teknik, depan gedung kuliah" required>
+            <span class="field__bantu">Tuliskan lokasi pertemuan yang diinginkan. Pastikan lokasi disepakati bersama melalui chat.</span>
+          </div>
+
+          <div class="field">
+            <label>Metode Transaksi *</label>
+            <div class="baris-pilihan">
+              <label class="pilihan"><input type="checkbox" name="metode" value="Ketemu" checked> Ketemu</label>
+              <label class="pilihan"><input type="checkbox" name="metode" value="Antar"> Antar</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="grup kartu">
+          <legend class="grup__judul">3. Pernyataan Penjual</legend>
+          <label class="pilihan"><input type="checkbox" name="pernyataan" required> Ini barang pribadi bekas pakai, bukan stok dagangan komersial *</label>
+          <label class="pilihan"><input type="checkbox" name="wa_izin"> Tampilkan nomor WhatsApp-ku ke pembeli terverifikasi</label>
+        </fieldset>
+
+        <div class="baris-tombol">
+          <button class="btn btn--primary" type="submit">Publikasikan Barang</button>
+          <button class="btn btn--tersier" type="reset">Reset Formulir</button>
+        </div>
+      </form>
+
+      <aside class="kartu bagian">
+        <h2 class="h3">Tips Foto dan Deskripsi</h2>
+        <ul class="poin">
+          <li>Foto di tempat terang: tampak depan dan belakang.</li>
+          <li>Tulis kondisi apa adanya, termasuk lecet atau coretan.</li>
+          <li>Sebutkan edisi buku, ukuran pakaian, atau tipe alat.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__kolom">
+        <div>
+          <h2>Tentang</h2>
+          <ul><li><a href="tentang-kami.html">Tentang Kami</a></li><li><a href="kontak.html">Kontak</a></li></ul>
+        </div>
+        <div>
+          <h2>Bantuan</h2>
+          <ul><li><a href="bantuan.html">Bantuan</a></li><li><a href="bantuan.html#cara-beli">Cara COD Aman</a></li></ul>
+        </div>
+        <div>
+          <h2>Aturan</h2>
+          <ul><li><a href="privasi.html">Privasi &amp; Ketentuan</a></li></ul>
+        </div>
+      </div>
+      <div class="footer__bawah">
+        <a href="index.html" class="footer__branding">
+        <img src="assets/logo-rekara.png" alt="Logo RekaraThrift">
+        <span>RekaraThrift</span>
+        </a>
+        <small>© 2026 RekaraThrift. Dikelola oleh Kelompok 2.</small>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

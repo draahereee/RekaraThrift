@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jelajah Barang — RekaraThrift</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <header class="header">
+    <div class="container header__isi">
+      <img src="assets/logo-rekara.png" alt="Logo RekaraThrift">
+      <a class="logo" href="index.html">RekaraThrift</a>
+      <form class="cari" action="jelajah.html" method="get">
+        <input type="search" name="q" placeholder="Cari di RekaraThrift">
+        <button class="btn btn--primary" type="submit">Cari</button>
+      </form>
+      <nav class="header__nav">
+        <a class="ikon-btn" href="pesan.html"><i class="bi bi-chat-dots" aria-hidden="true"></i><span class="ikon-btn__badge">3</span></a>
+        <a class="ikon-btn" href="keranjang.html"><i class="bi bi-cart3" aria-hidden="true"></i><span class="ikon-btn__badge">3</span></a>
+        <a class="btn btn--aksen" href="jual-barang.html"><i class="bi bi-plus-circle" aria-hidden="true"></i> Jual Barang</a>
+        <a class="btn btn--secondary" href="profil.html"><i class="bi bi-person-circle" aria-hidden="true"></i> Profil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten" class="container">
+    <nav class="breadcrumb">
+      <ol><li><a href="index.html">Beranda</a></li><li>Jelajah</li></ol>
+    </nav>
+
+    <div class="seksi__kepala" style="margin-bottom:24px;">
+      <h1 class="h1">Jelajah Barang</h1>
+      <p class="teks-redup">120 barang</p>
+    </div>
+
+    <div class="jelajah">
+      <form class="kartu filter" id="filter" action="jelajah.html" method="get">
+        <h2 class="h3">Filter</h2>
+
+        <fieldset class="grup">
+          <legend class="grup__judul">Kategori</legend>
+          <label class="pilihan"><input type="radio" name="kategori" value="pakaian"> Pakaian &amp; Aksesori</label>
+          <label class="pilihan"><input type="radio" name="kategori" value="buku"> Buku &amp; Alat Tulis</label>
+          <label class="pilihan"><input type="radio" name="kategori" value="kos"> Perlengkapan Kos</label>
+          <label class="pilihan"><input type="radio" name="kategori" value="praktikum"> Alat Praktikum </label>
+          <label class="pilihan"><input type="radio" name="kategori" value="lainnya">Lainnya</label>
+        </fieldset>
+
+        <fieldset class="grup">
+          <legend class="grup__judul">Rentang Harga</legend>
+          <label class="body-kecil" for="harga-min">Harga Minimum</label>
+          <div class="kotak-rp"><span>Rp</span><input id="harga-min" name="harga_min" type="number" min="0" placeholder="0"></div>
+          <label class="body-kecil" for="harga-maks">Harga Maksimum</label>
+          <div class="kotak-rp"><span>Rp</span><input id="harga-maks" name="harga_maks" type="number" min="0" placeholder="150000"></div>
+        </fieldset>
+
+        <fieldset class="grup">
+          <legend class="grup__judul">Kondisi Barang</legend>
+          <label class="pilihan"><input type="checkbox" name="kondisi" value="baru"> Baru/Segel</label>
+          <label class="pilihan"><input type="checkbox" name="kondisi" value="seperti_baru"> Seperti Baru</label>
+          <label class="pilihan"><input type="checkbox" name="kondisi" value="wajar"> Bekas Pemakaian Wajar</label>
+          <label class="pilihan"><input type="checkbox" name="kondisi" value="minus"> Minus Pemakaian</label>
+        </fieldset>
+
+        <fieldset class="grup">
+          <legend class="grup__judul">Fakultas</legend>
+          <select class="pilih" name="fakultas">
+            <option value="">Semua Fakultas</option>
+            <option>Fakultas Kedokteran</option>
+            <option>Fakultas Hukum</option>
+            <option>Fakultas Teknik</option>
+            <option>Fakultas Ekonomi dan Bisnis</option>
+            <option>Fakultas Farmasi</option>
+            <option>Fakultas Vokasi</option>
+            <option>Fakultas Kesehatan Masyarakat</option>
+            <option>FMIPA</option>
+            <option>FASILKOM-TI</option>
+          </select>
+        </fieldset>
+
+        <fieldset class="grup">
+          <legend class="grup__judul">Metode Transaksi</legend>
+          <label class="pilihan"><input type="checkbox" name="metode" value="Ketemu">COD (Bertemu Langsung)</label>
+          <label class="pilihan"><input type="checkbox" name="metode" value="Antar"> Pengantaran </label>
+        </fieldset>
+
+        <button class="btn btn--primary btn--penuh" type="submit">Terapkan Filter</button>
+        <button class="btn btn--tersier btn--penuh" type="reset">Reset Filter</button>
+      </form>
+
+      <section class="hasil">
+        <a class="btn btn--secondary lompat-filter" href="#filter">Filter &amp; Urutkan</a>
+        <div class="hasil__atas">
+          <p class="teks-redup">Menampilkan 9 dari 120 barang</p>
+          <select class="pilih" name="urut">
+            <option>Barang Terlama</option>
+            <option>Barang Terbaru</option>
+          </select>
+        </div>
+
+        <ul class="grid-produk grid-produk--3">
+          <li class="produk">
+            <div class="produk__foto"><i class="bi bi-camera" aria-hidden="true"></i><span><img src="assets/kalkulus-ed9.jpeg" alt="Buku Kalkulus Edisi 9">Buku Kalkulus Edisi 9</span></i></div>
+            <div class="produk__isi">
+              <h3 class="produk__judul"><a href="detail-barang.html">Buku Kalkulus Edisi 9</a></h3>
+              <p class="produk__harga">Rp45.000</p>
+              <span class="chip-kondisi">Seperti Baru</span>
+            </div>
+          </li>
+          <li class="produk">
+            <div class="produk__foto"><i class="bi bi-camera" aria-hidden="true"></i><span><img src="assets/Jaslab.jpeg" alt="Jas Laboratorium Putih Ukuran M">Jas Laboratorium Putih Ukuran M</span></i></div>
+            <div class="produk__isi">
+              <h3 class="produk__judul"><a href="detail-barang.html">Jas Laboratorium Putih Ukuran M</a></h3>
+              <p class="produk__harga">Rp35.000</p>
+              <span class="chip-kondisi">Bekas Pemakaian Wajar</span>
+            </div>
+          </li>
+          <li class="produk">
+            <div class="produk__foto"><i class="bi bi-camera" aria-hidden="true"></i><span><img src="assets/kipas.jpeg" alt="Kipas Angin Mini Meja">Kipas Angin Mini Meja</span></i></div>
+            <div class="produk__isi">
+              <h3 class="produk__judul"><a href="detail-barang.html">Kipas Angin Mini Meja</a></h3>
+              <p class="produk__harga">Rp35.000</p>
+              <span class="chip-kondisi">Bekas Pemakaian Wajar</span>
+            </div>
+          </li>
+          <li class="produk">
+            <div class="produk__foto"><i class="bi bi-camera" aria-hidden="true"></i><span><img src="assets/kalkulator.jpeg" alt="Kalkulator Ilmiah Casio fx-991">Kalkulator Ilmiah Casio fx-991</span></i></div>
+            <div class="produk__isi">
+              <h3 class="produk__judul"><a href="detail-barang.html">Kalkulator Ilmiah Casio fx-991</a></h3>
+              <p class="produk__harga">Rp120.000</p>
+              <span class="chip-kondisi">Seperti Baru</span>
+            </div>
+          </li>
+          <li class="produk">
+            <div class="produk__foto"><i class="bi bi-camera" aria-hidden="true"></i><span><img src="assets/jaket.jpeg" alt="Jaket Hoodie Hitam Ukuran L">Jaket Hoodie Hitam Ukuran L</span></i></div>
+            <div class="produk__isi">
+              <h3 class="produk__judul"><a href="detail-barang.html">Jaket Hoodie Hitam Ukuran L</a></h3>
+              <p class="produk__harga">Rp75.000</p>
+              <span class="chip-kondisi">Minus Pemakaian</span>
+            </div>
+          </li>
+          <li class="produk">
+            <div class="produk__foto"><i class="bi bi-camera" aria-hidden="true"></i><span><img src="assets/rice-cooker.jpeg" alt="Rice Cooker Mini 0,6 L">Rice Cooker Mini 0,6 L</span></i></div>
+            <div class="produk__isi">
+              <h3 class="produk__judul"><a href="detail-barang.html">Rice Cooker Mini 0,6 L</a></h3>
+              <p class="produk__harga">Rp90.000</p>
+              <span class="chip-kondisi">Bekas Pemakaian Wajar</span>
+            </div>
+          </li>
+          <li class="produk">
+            <div class="produk__foto"><i class="bi bi-camera" aria-hidden="true"></i><span><img src="assets/modul-fisika.jpeg" alt="Modul Praktikum Fisika Dasar">Modul Praktikum Fisika Dasar</span></i></div>
+            <div class="produk__isi">
+              <h3 class="produk__judul"><a href="detail-barang.html">Modul Praktikum Fisika Dasar</a></h3>
+              <p class="produk__harga">Rp15.000</p>
+              <span class="chip-kondisi">Bekas Pemakaian Wajar</span>
+            </div>
+          </li>
+          <li class="produk">
+            <div class="produk__foto"><i class="bi bi-camera" aria-hidden="true"></i><span><img src="assets/raket.jpeg" alt="Raket Badminton Yonex">Raket Badminton Yonex</span></i></div>
+            <div class="produk__isi">
+              <h3 class="produk__judul"><a href="detail-barang.html">Raket Badminton Yonex</a></h3>
+              <p class="produk__harga">Rp110.000</p>
+              <span class="chip-kondisi">Bekas Pemakaian Wajar</span>
+            </div>
+          </li>
+          <li class="produk">
+            <div class="produk__foto"><i class="bi bi-camera" aria-hidden="true"></i><span><img src="assets/Lampu.jpeg" alt="Lampu Belajar LED Meja">Lampu Belajar LED Meja</span></i></div>
+            <div class="produk__isi">
+              <h3 class="produk__judul"><a href="detail-barang.html">Lampu Belajar LED Meja</a></h3>
+              <p class="produk__harga">Rp40.000</p>
+              <span class="chip-kondisi">Seperti Baru</span>
+            </div>
+          </li>
+        </ul>
+
+        <nav class="halaman">
+          <ul>
+            <li><span>Sebelumnya</span></li>
+            <li><a href="jelajah.html" aria-current="page">1</a></li>
+            <li><a href="jelajah.html">2</a></li>
+            <li><a href="jelajah.html">3</a></li>
+            <li><span>...</span></li>
+            <li><a href="jelajah.html">14</a></li>
+            <li><a href="jelajah.html">Berikutnya</a></li>
+          </ul>
+        </nav>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__kolom">
+        <div>
+          <h2>Tentang</h2>
+          <ul><li><a href="tentang-kami.html">Tentang Kami</a></li><li><a href="kontak.html">Kontak</a></li></ul>
+        </div>
+        <div>
+          <h2>Bantuan</h2>
+          <ul><li><a href="bantuan.html">Bantuan</a></li><li><a href="bantuan.html#cara-beli">Cara COD Aman</a></li></ul>
+        </div>
+        <div>
+          <h2>Aturan</h2>
+          <ul><li><a href="privasi.html">Privasi &amp; Ketentuan</a></li></ul>
+        </div>
+      </div>
+      <div class="footer__bawah">
+        <a href="index.html" class="footer__branding">
+        <img src="assets/logo-rekara.png" alt="Logo RekaraThrift">
+        <span>RekaraThrift</span>
+        </a>
+        <small>© 2026 RekaraThrift. Dikelola oleh Kelompok 2.</small>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
